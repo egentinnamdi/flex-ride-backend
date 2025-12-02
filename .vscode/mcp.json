@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "Neon": {
+      "type": "http",
+      "url": "https://mcp.neon.tech/mcp",
+      "headers": {
+        "Authorization": "Bearer napi_2167gejv8jgggv94b2ecbbgor4q2cqjl0njwlc8e4kwsbh9u0pp3qn9xndlk45l6"
+      }
+    }
+  }
+}

@@ -1,0 +1,136 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+
+// User table: customers who create orders
+model User {
+  id          String       @id
+  name        String
+  email       String    @unique
+  phoneNumber String?
+  password    String
+  createdAt   DateTime  @default(now())
+  orders      Order[]
+}
+
+// Driver table: people who deliver orders
+model Driver {
+  id          String       @id 
+  name        String
+  email       String    @unique
+  phoneNumber String
+  vehicle     Vehicle?  @relation(fields: [vehicleId], references: [id])
+  vehicleId   Int?      @unique
+  status      DriverStatus @default(AVAILABLE)
+  createdAt   DateTime  @default(now())
+  deliveries  Delivery[]
+}
+
+// Vehicle table: information about driver vehicles
+model Vehicle {
+  id        Int      @id @default(autoincrement())
+  type      String
+  plateNo   String   @unique
+  driver    Driver?
+}
+
+// Order table: created by users
+model Order {
+  id             Int        @id @default(autoincrement())
+  pickupAddress  String
+  deliveryAddress String
+  description    String?
+  itemType       String
+  quantity       Int
+  type           OrderType @default(INSTANT)
+  status         OrderStatus @default(PENDING)
+  whoPays        WhoPays @default(SENDER)
+  price          Float
+  recipientName  String
+  recipientPhone String
+  orderImage     String
+  method         PaymentMethod
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  userId         String
+  user           User        @relation(fields: [userId], references: [id])
+  delivery       Delivery?
+}
+
+// Delivery table: assigned to drivers for orders
+model Delivery {
+  id          Int        @id @default(autoincrement())
+  orderId     Int @unique
+  driverId    String @unique
+  status      DeliveryStatus @default(PENDING)
+  pickedAt    DateTime?
+  deliveredAt DateTime?
+  order       Order       @relation(fields: [orderId], references: [id])
+  driver      Driver      @relation(fields: [driverId], references: [id])
+}
+
+// Payment table: payment details for an order
+// model Payment {
+//   id        Int       @id @default(autoincrement())
+//   orderId   Int       @unique
+//   amount    Float
+//   status    PaymentStatus @default(PENDING)
+//   paidAt    DateTime?
+//   order     Order      @relation(fields: [orderId], references: [id])
+// }
+
+// Enums for various statuses
+enum OrderStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum DeliveryStatus {
+  PENDING
+  PICKED_UP
+  DELIVERED
+  FAILED
+}
+
+enum PaymentMethod {
+  CASH
+  CARD
+  MOBILE
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+}
+
+
+enum OrderType {
+  INSTANT
+  SCHEDULED
+}
+enum WhoPays {
+  SENDER
+  RECIPIENT
+}
+
+enum DriverStatus {
+  AVAILABLE
+  ON_DELIVERY
+  OFFLINE
+}
