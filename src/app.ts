@@ -11,6 +11,8 @@ import orderRoutes from './routes/orders';
 import { createServer } from 'http';
 import { Server } from 'socket.io';
 import cors from 'cors';
+import deliveryRoutes from './routes/delivery';
+import webhooksRoutes from './routes/webhooks';
 
 dotenv.config();
 
@@ -45,6 +47,8 @@ app.use('/api/v1/drivers', driverRoutes);
 app.use('/api/v1/rides', rideRoutes);
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/orders', orderRoutes);
+app.use('/api/v1/deliveries', deliveryRoutes);
+app.use('/api/v1/webhooks', webhooksRoutes);
 
 // app.listen(process.env.PORT || 3000, () =>
 //   console.log(`Server is running on port ${process.env.PORT || 3000}`)

@@ -75,6 +75,38 @@ const ordersController = {
       }
     }
   },
+  updateOrder: async (req: Request, res: Response) => {
+    try {
+      const orderId = req.params.id;
+      // TODO Implement Auth to Check if rider ia authenticated
+
+      // Update Order By ID
+      const order = await prisma.order.update({
+        where: {
+          id: Number(orderId),
+        },
+        data: {
+          status: req.body.status,
+        },
+      });
+
+      if (!order) throw new Error('Order not found');
+
+      // console.log(order);
+      res.status(200).json({
+        status: 'success',
+        message: 'Order updated',
+        order,
+      });
+    } catch (error) {
+      if (error instanceof Error) {
+        res.status(400).json({
+          status: 'error',
+          message: error.message,
+        });
+      }
+    }
+  },
 };
 
 export default ordersController;

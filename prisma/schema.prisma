@@ -29,9 +29,11 @@ model User {
 // Driver table: people who deliver orders
 model Driver {
   id          String       @id 
-  name        String
+  firstName   String
+  lastName    String
+  username    String    @unique
   email       String    @unique
-  phoneNumber String
+  phoneNumber String?
   vehicle     Vehicle?  @relation(fields: [vehicleId], references: [id])
   vehicleId   Int?      @unique
   status      DriverStatus @default(AVAILABLE)
@@ -76,6 +78,10 @@ model Delivery {
   orderId     Int @unique
   driverId    String @unique
   status      DeliveryStatus @default(PENDING)
+  driverLat   Float?
+  driverLng   Float?
+  assignedAt  DateTime   @default(now())
+  startedAt   DateTime?
   pickedAt    DateTime?
   deliveredAt DateTime?
   order       Order       @relation(fields: [orderId], references: [id])
@@ -102,7 +108,9 @@ enum OrderStatus {
 
 enum DeliveryStatus {
   PENDING
+  ASSIGNED
   PICKED_UP
+  STARTED
   DELIVERED
   FAILED
 }

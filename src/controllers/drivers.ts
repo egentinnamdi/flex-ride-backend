@@ -15,30 +15,30 @@ const driverController = {
       });
 
     // Create Driver On Neon
-    const driver = await prisma.driver.create({
-      data: {
-        id,
-        name: `${firstName} ${lastName}`,
-        email: (emailAddresses.at(0)?.emailAddress as string) ?? '',
-        phoneNumber: req.body.phone,
-      },
-    });
+    // const driver = await prisma.driver.create({
+    //   data: {
+    //     id,
+    //     name: `${firstName} ${lastName}`,
+    //     email: (emailAddresses.at(0)?.emailAddress as string) ?? '',
+    //     phoneNumber: req.body.phone,
+    //   },
+    // });
 
-    console.log(driver);
+    // console.log(driver);
 
     res.status(201).json({
       status: 'success',
       message: 'Driver registered',
-      driver,
+      // driver,
     });
   },
-  getDriver: async (req: Request, res: Response) => {
-    const driver = await getAuth;
-    res.send(driver);
-  },
-  sendOrderRequests: async (req: Request, res: Response) => {
-    res.send('there are currently three orders');
-  },
+  // getDriver: async (req: Request, res: Response) => {
+  //   const driver = getAuth(req).userId;
+  //   res.send(driver);
+  // },
+  // sendOrderRequests: async (req: Request, res: Response) => {
+  //   res.send('there are currently three orders');
+  // },
 };
 
 export default driverController;

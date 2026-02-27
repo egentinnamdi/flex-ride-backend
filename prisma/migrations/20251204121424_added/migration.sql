@@ -1,0 +1,8 @@
+-- AlterEnum
+ALTER TYPE "DeliveryStatus" ADD VALUE 'STARTED';
+
+-- AlterTable
+ALTER TABLE "Delivery" ADD COLUMN     "assignedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ADD COLUMN     "driverLat" DOUBLE PRECISION,
+ADD COLUMN     "driverLng" DOUBLE PRECISION,
+ADD COLUMN     "startedAt" TIMESTAMP(3);

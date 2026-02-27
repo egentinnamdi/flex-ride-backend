@@ -5,6 +5,6 @@ const router: Router = express.Router();
 // Routes
 
 router.post('/register', driverController.register);
-router.post('/login', driverController.getDriver);
+// router.post('/login', driverController.getDriver);
 
 export default router;
